@@ -3,16 +3,16 @@
 Protocol: `docs/COORDINATION.md`. Update this file whenever you start, hand off or finish a lane.
 PRs on GitHub are the tie-breaker if this board is stale.
 
-_Last updated: 2026-10-01_
+_Last updated: 2026-11-28_
 
 ## Active lanes
 
-Regenesis restart (2026-11-28): GPT owns documentation/reconciliation only; Claude technical recovery is proposed, not yet claimed. Historical lane below needs closure verification; PR search returned no open PRs. No shared IDs reserved.
-
 | Lane | Owner | Branch | PR | Touches | Status |
 |---|---|---|---|---|---|
-| Regenesis reconciliation | GPT | `gpt/regenesis-2026-11-28` | draft pending | docs/WORK_BOARD.md, docs/REGENESIS_AUDIT_2026-11-28.md | claimed; docs only |
-| Configurator runtime diagnosis | Codex | `codex/catalog-private-route` | follow-up to #40 | read-only capability probe, deployment workflow/tests, docs | Claimed 2026-10-01; restore documented private API route after fly_public TIMEOUT; preserve key; bounded ISR verification |
+| Website Stage 1 (rebrand Drakkar → Avitus, marketing site) | Claude | `claude/gallant-bardeen-5rkqfd` | — | `apps/web` content/SEO/assets, `docs/WEBSITE_STAGE_1.md` | Claimed 2026-11-14; release 1A-1 merged in PR #44 at bb04059; deployment outcome not yet verified; owner merge/deploy authority for web-only 2026-11-28 |
+| Regenesis architecture / coordination | GPT | `gpt/regenesis-2026-11-28` | #42 | docs/REGENESIS_*.md (excluding technical evidence), docs/WORK_BOARD.md | active; docs-only; no app edits or shared ID reservations |
+| Regenesis technical recovery | Claude | `claude/regenesis-technical-recovery` | #43 | docs/REGENESIS_TECHNICAL_EVIDENCE.md | evidence delivered; read-only |
+| Configurator runtime diagnosis | Codex | `codex/catalog-private-route` | #41 merged | historical | prior lane closed; R17 remains open; no new implementation claim |
 
 ## Reservations
 
