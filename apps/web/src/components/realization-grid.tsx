@@ -19,7 +19,7 @@ export function RealizationGrid({ limit }: { limit?: number }) {
             <small>{item.code}</small>
             <h3>{item.title}</h3>
             <p>{item.note}</p>
-            <Link href={`/kreator?inspiracja=${item.code}`}>Zainspiruj się tą realizacją →</Link>
+            <Link href={`/kontakt?inspiracja=${item.code}`}>Zainspiruj się tą realizacją →</Link>
           </div>
         </article>
       ))}

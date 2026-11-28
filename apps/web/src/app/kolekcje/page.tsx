@@ -5,6 +5,7 @@ import { SiteHeader } from '../../components/site-header';
 import { collectionCopy } from '../../lib/realizations';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/kolekcje' },
   title: 'Kolekcje',
   description: 'SORA, Rustic i Old Oak — trzy kierunki projektowe Avitus Materia.',
 };
@@ -27,7 +28,7 @@ export default function CollectionsPage() {
               <small>{collection.label}</small>
               <h3>{collection.title}</h3>
               <p>{collection.text}</p>
-              <div className="v04Actions"><Link className="v04Button v04ButtonGhost" href={`/kreator?kolekcja=${collection.label}`}>Użyj jako kierunku</Link></div>
+              <div className="v04Actions"><Link className="v04Button v04ButtonGhost" href={`/kontakt?kolekcja=${encodeURIComponent(collection.label)}`}>Użyj jako kierunku</Link></div>
             </article>
           ))}
         </div>

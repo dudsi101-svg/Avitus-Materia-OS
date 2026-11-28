@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { addressLine, contact } from '../lib/site';
 import { BrandMark } from './brand-mark';
 
 export function SiteFooter() {
@@ -20,15 +21,14 @@ export function SiteFooter() {
         </div>
         <div>
           <span className="v04FooterLabel">WSPÓŁPRACA</span>
-          <Link href="/kreator">Kreator</Link>
           <Link href="/dla-firm">Dla firm</Link>
           <Link href="/kontakt">Kontakt</Link>
         </div>
         <div>
           <span className="v04FooterLabel">KONTAKT</span>
-          <a href="tel:+48724042596">+48 724 042 596</a>
-          <span>Krzesimów 56A · 21-007 Mełgiew</span>
-          <a href="mailto:biuro@stolarnia-drakkar.pl">biuro@stolarnia-drakkar.pl</a>
+          <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+          <span>{addressLine}</span>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </div>
       </div>
     </footer>

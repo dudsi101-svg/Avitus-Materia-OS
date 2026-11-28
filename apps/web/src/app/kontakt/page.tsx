@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { InquiryForm } from '../../components/inquiry-form';
 import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
+import { addressLine, contact } from '../../lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/kontakt' },
   title: 'Kontakt',
   description: 'Rozpocznij projekt z Avitus Materia.',
 };
@@ -26,9 +28,9 @@ export default function ContactPage() {
             <h2>Opowiedz nam, czego potrzebujesz.</h2>
             <p>Formularz zapisuje zapytanie w systemie Avitus Materia. To początek procesu — nie wiążące zamówienie ani automatyczna wycena.</p>
             <div className="v04ContactDetails">
-              <a href="tel:+48724042596">+48 724 042 596</a>
-              <span>Krzesimów 56A · 21-007 Mełgiew</span>
-              <a href="mailto:biuro@stolarnia-drakkar.pl">biuro@stolarnia-drakkar.pl</a>
+              <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+              <span>{addressLine}</span>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </div>
           </div>
           <InquiryForm />
