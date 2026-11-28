@@ -358,7 +358,7 @@ export function Configurator({ products }: { products: PublicProduct[] }) {
   }
 
   return (
-    <div className="amConfigurator">
+    <div className="amConfigurator" data-configurator="catalog">
       <div className="amConfigControls">
         <p className="v04Tag">Kreator · krok 1 z 2</p>
         <h2 className="amConfigTitle">Ustalmy punkt startowy.</h2>
