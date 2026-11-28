@@ -7,8 +7,11 @@ _Last updated: 2026-10-01_
 
 ## Active lanes
 
+Regenesis restart (2026-11-28): GPT owns documentation/reconciliation only; Claude technical recovery is proposed, not yet claimed. Historical lane below needs closure verification; PR search returned no open PRs. No shared IDs reserved.
+
 | Lane | Owner | Branch | PR | Touches | Status |
 |---|---|---|---|---|---|
+| Regenesis reconciliation | GPT | `gpt/regenesis-2026-11-28` | draft pending | docs/WORK_BOARD.md, docs/REGENESIS_AUDIT_2026-11-28.md | claimed; docs only |
 | Configurator runtime diagnosis | Codex | `codex/catalog-private-route` | follow-up to #40 | read-only capability probe, deployment workflow/tests, docs | Claimed 2026-10-01; restore documented private API route after fly_public TIMEOUT; preserve key; bounded ISR verification |
 
 ## Reservations
