@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import robots from '../app/robots';
 import sitemap from '../app/sitemap';
+import { companyDisclosure, legalEntity } from './legal-entity';
 import { contact, indexableRoutes, inquiryContextFromSearch, localBusinessJsonLd, navLinks, SITE_URL } from './site';
 
 describe('public site SEO contract', () => {
@@ -23,11 +24,20 @@ describe('public site SEO contract', () => {
     expect(navLinks.map(([, href]) => href)).not.toContain('/kreator');
   });
 
-  it('structured data uses public contact facts without inventing legal identifiers', () => {
+  it('structured data uses public contact facts and the registered legal entity', () => {
     const data = localBusinessJsonLd();
     expect(data.telephone).toBe(contact.phoneE164);
     expect(data.address.postalCode).toBe('21-007');
-    expect(JSON.stringify(data)).not.toMatch(/NIP|taxID|vatID/i);
+    expect(data.legalName).toBe(legalEntity.name);
+    expect(data.taxID).toBe(legalEntity.nip);
+  });
+
+  it('company disclosure renders only confirmed fields', () => {
+    const line = companyDisclosure();
+    expect(line).toContain(`KRS ${legalEntity.krs}`);
+    expect(line).toContain(`NIP ${legalEntity.nip}`);
+    expect(line).toContain('kapitał zakładowy 5 000 zł');
+    if (!legalEntity.registryCourt) expect(line).not.toMatch(/Sąd/);
   });
 });
 

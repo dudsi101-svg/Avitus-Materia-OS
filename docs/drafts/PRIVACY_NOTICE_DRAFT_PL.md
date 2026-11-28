@@ -9,7 +9,7 @@ Pola w nawiasach kwadratowych to fakty, których nie da się wyprowadzić z repo
 ---
 
 ## 1. Administrator danych
-Administratorem danych osobowych jest [PEŁNA NAZWA PODMIOTU / imię i nazwisko przedsiębiorcy], [adres siedziby], NIP [NIP], prowadzący działalność pod marką Avitus Materia (wcześniej: Stolarnia Drakkar).
+Administratorem danych osobowych jest Stolarnia Drakkar Spółka z ograniczoną odpowiedzialnością, adres: Krzesimów 56A, 21-007 Mełgiew [siedziba wg KRS do potwierdzenia], wpisana do rejestru przedsiębiorców KRS pod numerem 0001071931, NIP 7123465786, REGON 527053184, właściciel marki Avitus Materia. Dane spółki pochodzą z `apps/web/src/lib/legal-entity.ts` (zweryfikowane 2026-11-28).
 Kontakt w sprawach danych osobowych: [adres e-mail; docelowo biuro@avitus-materia.com po weryfikacji skrzynki], tel. +48 724 042 596.
 
 ## 2. Cele i podstawy przetwarzania
@@ -49,10 +49,10 @@ Nie podejmujemy decyzji wywołujących wobec Ciebie skutki prawne wyłącznie w 
 ---
 
 ## Krótka informacja pod formularzem (propozycja)
-> Administratorem Twoich danych jest [nazwa podmiotu], marka Avitus Materia. Dane z formularza wykorzystujemy wyłącznie do odpowiedzi na zapytanie i przygotowania propozycji. Szczegóły, w tym Twoje prawa, znajdziesz w [Polityce prywatności](/polityka-prywatnosci).
+> Administratorem Twoich danych jest Stolarnia Drakkar sp. z o.o. (marka Avitus Materia). Dane z formularza wykorzystujemy wyłącznie do odpowiedzi na zapytanie i przygotowania propozycji. Szczegóły, w tym Twoje prawa, znajdziesz w [Polityce prywatności](/polityka-prywatnosci).
 
 ## Lista do akceptacji przez właściciela
-1. Pełna nazwa podmiotu, adres siedziby, NIP.
+1. ~~Pełna nazwa podmiotu, adres siedziby, NIP~~: uzupełnione 2026-11-28.
 2. Adres e-mail do spraw danych.
 3. Okres przechowywania zapytań.
 4. Marketing: tak lub nie (osobna zgoda).
