@@ -1,0 +1,11 @@
+/* Self-hosted hero photo (AM-R007); built by scripts/build-web-media.py. */
+.hero {
+  background-image: url('/media/realizacje/hero-am-r007-1920.webp');
+  background-position: center 40%;
+}
+
+@media (max-width: 1050px) {
+  .hero {
+    background-image: url('/media/realizacje/hero-am-r007-1280.webp');
+  }
+}
