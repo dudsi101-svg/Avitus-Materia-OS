@@ -5,6 +5,7 @@ import { RealizationGrid } from '../components/realization-grid';
 import { SiteFooter } from '../components/site-footer';
 import { SiteHeader } from '../components/site-header';
 import { collectionCopy } from '../lib/realizations';
+import heroStyles from './home-hero.module.css';
 import { addressLine, contact } from '../lib/site';
 
 const materials = [
@@ -25,10 +26,7 @@ export default function HomePage() {
     <main>
       <SiteHeader />
 
-      <section
-        className="v04Hero"
-        style={{ backgroundImage: "url('https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/1000233841.jpg')" }}
-      >
+      <section className={`v04Hero ${heroStyles.hero}`}>
         <div className="v04Shell v04HeroInner">
           <p className="v04Eyebrow">Rzemiosło · naturalne materiały · indywidualny projekt</p>
           <h1>Drewno z historią. Formy na pokolenia.</h1>

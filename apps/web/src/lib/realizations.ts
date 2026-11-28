@@ -1,47 +1,38 @@
-export const realizations = [
-  {
-    code: 'AM-R001',
-    title: 'Stary dąb / forma użytkowa',
-    collection: 'OLD OAK',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/1000233841.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-  {
-    code: 'AM-R002',
-    title: 'Naturalny dąb / detal',
-    collection: 'SORA',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/Lumii_20251009_154352151.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-  {
-    code: 'AM-R003',
-    title: 'Drewno z odzysku / charakter',
-    collection: 'RUSTIC',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/Lumii_20251128_093730866.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-  {
-    code: 'AM-R004',
-    title: 'Lekka forma / naturalne proporcje',
-    collection: 'SORA',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/Lumii_20250828_194026968-500x302.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-  {
-    code: 'AM-R005',
-    title: 'Rzemieślniczy detal / stare drewno',
-    collection: 'OLD OAK',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/20260313_182252-1-500x231.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-  {
-    code: 'AM-R006',
-    title: 'Projekt indywidualny / materiał na pierwszym planie',
-    collection: 'RUSTIC',
-    image: 'https://stolarnia-drakkar.pl/wp-content/uploads/2026/03/1000220886-327x400.jpg',
-    note: 'Prawdziwa realizacja z archiwum pracowni.',
-  },
-] as const;
+/**
+ * Realizations shown on the public site. Photos are self-hosted derivatives built by
+ * scripts/build-web-media.py from the owner's originals (privacy-screened, metadata removed).
+ * Titles follow the realization inventory; wood species, finish and dimensions stay out of
+ * public copy until the workshop confirms them (data/media/realizations.json: TO_CONFIRM).
+ */
+export type Realization = {
+  code: string;
+  title: string;
+  category: string;
+  alt: string;
+  /** Path prefix of the derivatives: `${image}-480.webp` and `${image}-960.webp`. */
+  image: string;
+  width: number;
+  height: number;
+};
+
+export const realizationNote = 'Realizacja z naszej pracowni.';
+
+export const realizations: readonly Realization[] = [
+  { code: 'AM-R007', title: 'Stół ze starego drewna', category: 'STÓŁ', image: '/media/realizacje/am-r007', width: 960, height: 720,
+    alt: 'Masywny stół z postarzanych desek na grubych nogach, ustawiony na żwirze.' },
+  { code: 'AM-R001', title: 'Komoda — drewno i stal', category: 'KOMODA', image: '/media/realizacje/am-r001', width: 960, height: 1280,
+    alt: 'Długa komoda z drewnianym korpusem, ciemnymi metalowymi frontami i stalową podstawą.' },
+  { code: 'AM-R005', title: 'Biurko narożne', category: 'BIURKO', image: '/media/realizacje/am-r005', width: 960, height: 720,
+    alt: 'Drewniane biurko w kształcie litery L z szufladami, na poddaszu.' },
+  { code: 'AM-R002', title: 'Okrągły stolik kawowy', category: 'STOLIK', image: '/media/realizacje/am-r002', width: 960, height: 1280,
+    alt: 'Okrągły drewniany stolik kawowy z krzyżową podstawą w salonie.' },
+  { code: 'AM-R004', title: 'Lada z motywem drzewa', category: 'LADA', image: '/media/realizacje/am-r004', width: 960, height: 708,
+    alt: 'Front drewnianej lady z płycinami i wypalonym motywem drzewa w łodzi.' },
+  { code: 'AM-R003', title: 'Szafka RTV', category: 'SZAFKA RTV', image: '/media/realizacje/am-r003', width: 960, height: 720,
+    alt: 'Niska, długa szafka RTV z ciemnego drewna z szufladą i otwartymi półkami.' },
+  { code: 'AM-R006', title: 'Witryna i stół ogrodowy', category: 'WITRYNA + STÓŁ', image: '/media/realizacje/am-r006', width: 960, height: 540,
+    alt: 'Drewniana witryna z przeszklonymi drzwiami i długi stół na trawniku przed pracownią.' },
+];
 
 export const collectionCopy = [
   {

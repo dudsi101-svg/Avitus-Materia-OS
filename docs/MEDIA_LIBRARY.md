@@ -239,3 +239,29 @@ For each realization, collect when available:
 - short project story / problem solved.
 
 These fields will later let the media library become training/estimation context for pricing, configurator recommendations and similar-project retrieval in Avitus Materia OS rather than remaining only a photo gallery.
+
+## Published web derivatives — 2026-11-28
+
+Source: owner's local copy of the Drive folder (`C:\Avitus\PLIKI Z DYSKU\Top meble`), staged read-only.
+Rights: owner statement of 2026-11-28 (see `WEBSITE_STAGE_1.md`). Originals are **not** in the repository.
+Build: `python3 scripts/build-web-media.py "<Top meble folder>"` → `apps/web/public/media/realizacje/*.webp`
+(480/960 px cards, 1280/1920 px hero, WebP, no EXIF/GPS/XMP; none of the 64 screened originals had GPS).
+
+| Code | Public file | Source original | Privacy screening |
+|---|---|---|---|
+| AM-R001 | `am-r001-*` | `01_AM-R001…/20260914_140607.jpg` | clear |
+| AM-R002 | `am-r002-*` | `02_AM-R002…/IMG-20260914-WA0098.jpg` | clear (client interior, no identifying detail) |
+| AM-R003 | `am-r003-*` | `03_AM-R003…/IMG-20260914-WA0110.jpg` | clear (TV reflection shows room only) |
+| AM-R004 | `am-r004-*` | `04_AM-R004…/20260920_110256.jpg`, cropped | crop removes a person behind the monitor and at the right edge |
+| AM-R005 | `am-r005-*` | `05_AM-R005…/20260920_124224.jpg` | clear |
+| AM-R006 | `am-r006-*` | `06_AM-R006…/IMG-20260922-WA0124.jpeg` | clear |
+| AM-R007 | `am-r007-*`, `hero-am-r007-*` | `07_AM-R007…/20260923_081357.jpg` | clear |
+
+Rejected or held:
+- AM-R004 `20260919_*` (6 files): a person is the main subject in front of a house — not used.
+- AM-R002 `WA0099`, `WA0100` show the RTV cabinet, not the coffee table: misfiled, to be moved to AM-R003.
+- 18 loose images in the root of `Top meble` are **not** used. They include Stolarnia Drakkar flyers with prices,
+  marketing renders/visualisations, an Avitus spec infographic and a social-media screenshot. They must not be shown
+  as real realizations. Real-photo candidates among them (lit bar shelf) need the owner to confirm what they are.
+- Public copy states only what the photo shows. Species, finish and dimensions stay `TO_CONFIRM` until the
+  workshop verification sheet (Kuba) is completed.
