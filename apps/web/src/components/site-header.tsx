@@ -1,14 +1,6 @@
 import Link from 'next/link';
+import { navLinks as links } from '../lib/site';
 import { BrandMark } from './brand-mark';
-
-const links = [
-  ['O nas', '/o-nas'],
-  ['Realizacje', '/realizacje'],
-  ['Kolekcje', '/kolekcje'],
-  ['Kreator', '/kreator'],
-  ['Dla firm', '/dla-firm'],
-  ['Kontakt', '/kontakt'],
-] as const;
 
 export function SiteHeader() {
   return (

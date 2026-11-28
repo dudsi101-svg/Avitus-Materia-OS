@@ -10,6 +10,9 @@ import { loadConfiguratorProducts } from '../../lib/public-api';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
+  // Demo fallback until R17 is fixed: reachable, not indexed, not in navigation.
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/kreator' },
   title: 'Kreator',
   description: 'Kreator Avitus Materia — wybierz kierunek, materiał i wymiary projektu.',
 };

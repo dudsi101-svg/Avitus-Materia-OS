@@ -5,6 +5,7 @@ import { RealizationGrid } from '../components/realization-grid';
 import { SiteFooter } from '../components/site-footer';
 import { SiteHeader } from '../components/site-header';
 import { collectionCopy } from '../lib/realizations';
+import { addressLine, contact } from '../lib/site';
 
 const materials = [
   ['01', 'Stary dąb', 'Drewno z historią, pozyskiwane z rozbiórek. Zachowujemy spękania, ślady czasu i indywidualny rysunek.'],
@@ -36,7 +37,7 @@ export default function HomePage() {
           </p>
           <div className="v04Actions">
             <Link className="v04Button v04ButtonPrimary" href="/realizacje">Zobacz realizacje</Link>
-            <Link className="v04Button v04ButtonGhost" href="/kreator">Skonfiguruj kierunek</Link>
+            <Link className="v04Button v04ButtonGhost" href="/kontakt">Rozpocznij projekt</Link>
           </div>
           <div className="v04HeroMeta">
             <span>STARY DĄB</span><span>NATURALNY DĄB</span><span>DREWNO Z ODZYSKU</span><span>PROJEKT INDYWIDUALNY</span>
@@ -70,7 +71,7 @@ export default function HomePage() {
             <h2>Najpierw zobacz, co już potrafimy.</h2>
           </div>
           <p>
-            Zamiast stockowych wizualizacji pokazujemy prace z archiwum stolarni. Każda realizacja docelowo stanie się wejściem do konfiguratora: „podoba mi się — chcę podobny projekt”.
+            Zamiast stockowych wizualizacji pokazujemy prace z archiwum stolarni. Każda z nich może być punktem wyjścia: „podoba mi się — chcę podobny projekt”.
           </p>
         </div>
         <div className="v04Shell"><RealizationGrid limit={6} /></div>
@@ -118,7 +119,7 @@ export default function HomePage() {
               Technologia ma być niewidoczna wtedy, kiedy nie jest potrzebna. Klient ma odczuć jej efekt: łatwiejszą konfigurację, czytelną wycenę, historię ustaleń i później status projektu w jednym miejscu.
             </p>
             <div className="v04Steps"><span>01 INSPIRACJA</span><span>02 KONFIGURACJA</span><span>03 WYCENA</span><span>04 REALIZACJA</span><span>05 RELACJA</span></div>
-            <div className="v04Actions"><Link className="v04Button v04ButtonGhost" href="/kreator">Wejdź do kreatora</Link></div>
+            <div className="v04Actions"><Link className="v04Button v04ButtonGhost" href="/kontakt">Opisz swój projekt</Link></div>
           </div>
         </div>
       </section>
@@ -130,9 +131,9 @@ export default function HomePage() {
             <h2>Zacznijmy od miejsca, materiału albo pomysłu.</h2>
             <p>Wystarczą orientacyjne wymiary, zdjęcie przestrzeni lub krótki opis potrzeby. Nie musisz mieć gotowego projektu.</p>
             <div className="v04ContactDetails">
-              <a href="tel:+48724042596">+48 724 042 596</a>
-              <span>Krzesimów 56A · 21-007 Mełgiew</span>
-              <a href="mailto:biuro@stolarnia-drakkar.pl">biuro@stolarnia-drakkar.pl</a>
+              <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+              <span>{addressLine}</span>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </div>
           </div>
           <InquiryForm />

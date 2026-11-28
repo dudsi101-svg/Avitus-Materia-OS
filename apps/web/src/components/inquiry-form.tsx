@@ -1,12 +1,20 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { inquiryContextFromSearch } from '../lib/site';
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 export function InquiryForm() {
   const [state, setState] = useState<SubmitState>('idle');
   const [message, setMessage] = useState('');
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Carry the realization/collection the visitor came from (?inspiracja= / ?kolekcja=).
+  useEffect(() => {
+    const prefill = inquiryContextFromSearch(window.location.search);
+    if (prefill && messageRef.current && !messageRef.current.value) messageRef.current.value = prefill;
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,6 +76,7 @@ export function InquiryForm() {
       <label>
         Opisz projekt
         <textarea
+          ref={messageRef}
           name="message"
           required
           minLength={10}

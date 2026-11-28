@@ -4,6 +4,7 @@ import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/dla-firm' },
   title: 'Dla firm',
   description: 'Avitus Materia dla architektów, inwestorów i partnerów wykonawczych.',
 };

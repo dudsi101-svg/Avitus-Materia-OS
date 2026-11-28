@@ -4,6 +4,7 @@ import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/realizacje' },
   title: 'Realizacje',
   description: 'Prawdziwe realizacje Avitus Materia i archiwum dotychczasowych prac stolarni.',
 };
@@ -27,7 +28,7 @@ export default function RealizationsPage() {
       <section className="v04Band">
         <div className="v04Shell v04BandGrid">
           <div><p className="v04Tag">Jak z tego korzystać</p><h2>Zainspiruj się, nie kopiuj 1:1.</h2></div>
-          <div><p>Wybierz realizację jako punkt startowy. W kreatorze zmienimy proporcje, materiał i funkcję pod Twoją przestrzeń. Docelowo każda karta będzie mogła zasilać konfigurator i wstępną wycenę.</p></div>
+          <div><p>Wybierz realizację jako punkt startowy. Napisz, co Ci się w niej podoba — dopasujemy proporcje, materiał i funkcję do Twojej przestrzeni.</p></div>
         </div>
       </section>
       <SiteFooter />

@@ -64,3 +64,26 @@ Goal: a site a prospective client can trust and act on, with no dependency on th
 
 ## Network note
 This session's cloud environment `avitus-materia-os` allows only `avitus-materia.com`, `www.` and `api.`. `stolarnia-drakkar.pl` is blocked, so legacy images cannot be fetched from here until the host is allowed.
+
+## Owner decisions applied (2026-11-28)
+Source: `docs/REGENESIS_OWNER_DECISIONS_2026-11-28.md` (GPT branch `gpt/regenesis-2026-11-28`). Brand-only rebrand (same legal entity/NIP). Target mailbox `biuro@avitus-materia.com` is unverified → the legacy mailbox stays public until delivery is tested. Claude may merge/deploy website-only changes after tests + green CI, with rollback readiness and post-deploy smoke checks. No DNS, mail, infrastructure, legal copy, public prices or spending.
+
+## Release 1A-1 — SEO hygiene and demo configurator out of the funnel
+Scope: `apps/web` only (deploy workflow then redeploys web only; API untouched).
+- `robots.txt`, `sitemap.xml` (indexable pages only; `/api/` and `/kreator` disallowed).
+- Canonical URL per page, `metadataBase`, generated brand OG image (`/opengraph-image`), `summary_large_image`.
+- `www.avitus-materia.com` → `https://avitus-materia.com` 308 in `next.config.ts` (host-matched; Fly health check on internal host unaffected; no DNS change).
+- LocalBusiness JSON-LD from already-public facts (brand name, phone, address). No NIP/legal name.
+- `/kreator` removed from header/footer; `noindex`. Page still reachable. Realization/collection CTAs now go to `/kontakt?inspiracja=AM-R00x` / `?kolekcja=…`, which pre-fills the inquiry message (whitelisted values only). R17 itself is **not** fixed by this.
+- Contact facts centralised in `apps/web/src/lib/site.ts`; switching to the Avitus mailbox is a one-line change once verified.
+- Tests: `apps/web/src/lib/site.test.ts` (sitemap/robots contract, nav, JSON-LD, prefill whitelist).
+
+Rollback: production web before this release = tag `deployed-web` at `c366500`. Revert the merge commit on `main` → CI → web redeploy. A 308 for `www` may stay cached in browsers after rollback; it points to the working apex, so it is harmless.
+
+## Privacy gate (open, owner/legal)
+The inquiry form collects name, e-mail, phone and free text, and there is no GDPR Art. 13 information notice or privacy policy. This is legal copy → owner/lawyer approval is required before publishing. Claude will prepare a draft for review in `docs/` (not published). Until then lead intake works but is not legally complete.
+
+## Still blocked
+- Self-hosted photos: wait for rights/privacy review of the 7 Drive folders (46 images, 2 videos, per GPT inventory). The live site keeps legacy hotlinks until then.
+- Mailbox switch: wait for delivery test.
+- Analytics: wait for GPT recommendation + owner approval (consent implications).

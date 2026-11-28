@@ -4,6 +4,7 @@ import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/o-nas' },
   title: 'O nas',
   description: 'Avitus Materia — rzemiosło, naturalne drewno, stare materiały i nowoczesny proces projektowy.',
 };
