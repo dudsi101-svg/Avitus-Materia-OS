@@ -9,6 +9,7 @@
 - Role-integrity preflight: 0 invalid memberships. This is a point-in-time read, not a database write guarantee.
 - Latest API release: 18b10a9. PR36 CI 36611428280 and main CI 36611710542 passed migration 0011, nine IAM cases and actual-SQL legacy rollback proof. Deployment 36611978132 succeeded, including migration/bootstrap and readiness; deployed-api tag matches.
 - Web tag 04f697d: public proxy timeout/429 handling deployed. /kreator still renders ConfiguratorLite demo without a submission form despite two products existing in the database (R17).
+- 2026-11-28 Website Stage 1 release 1A-1 (PR #44, deployed-web bb04059): robots/sitemap/canonical/OG/LocalBusiness, www→apex 308, /kreator noindex and out of navigation (R17 still open). Details: WEBSITE_STAGE_1.md.
 - Full audit A–K, risks and dependency/gate plan: SYSTEM_RECONCILIATION_2026-09-28.md. Hardening 01–07 documents preserve incident and test evidence.
 
 ## Capability baseline

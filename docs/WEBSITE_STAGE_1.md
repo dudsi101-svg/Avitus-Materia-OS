@@ -92,3 +92,10 @@ The inquiry form collects name, e-mail, phone and free text, and there is no GDP
 The owner stated in the Claude session: all realization photos may be used; usage rights were granted by the workshop owner and photographer Kuba Boguta (to be added to the project later), and the owner takes full responsibility for this consent.
 Consequence: the **rights** gate for the 7 Drive folders is closed by owner statement. The **privacy** check stays: before publishing, each photo is screened by Claude for faces, house numbers, documents, customer-identifying interiors and EXIF/GPS metadata. Public derivatives are stripped of metadata; originals do not go into the public repository.
 Access: the connected Drive account of this Claude session cannot see folder `1kDFHCBQ…` ("Requested entity was not found"). The folders must be shared with this account (read-only), or the photos uploaded another way.
+
+## Release evidence — 1A-1 (2026-11-28)
+- PR [#44](https://github.com/dudsi101-svg/Avitus-Materia-OS/pull/44) merged as `bb04059` after green CI on head `aec5ada`. Diff scope verified: only `apps/web/**` and `docs/**`.
+- main CI run 46090376483 succeeded; Deploy Fly Production redeployed web only. `deployed-web` = `bb04059`, `deployed-api` unchanged (`18b10a9`).
+- Production smoke (same day): all public pages 200; `/robots.txt`, `/sitemap.xml`, `/opengraph-image` 200; `www` → 308 apex; canonical + JSON-LD + `summary_large_image` on home; `/kreator` `noindex, follow`, no `/kreator` links on home; realization CTAs → `/kontakt?inspiracja=…`; `api.avitus-materia.com/ready` 200; `/api/inquiry` with empty payload → 400 (rejected by web validation, no lead written).
+- Observation (not a regression, also seen on 2026-11-14): time-to-first-byte from this sandbox varies 2–23 s even for prerendered cache HITs (request served via Fly edge `ord`, app in `fra`). The sandbox egress proxy may be the cause; needs an independent measurement (e.g. PageSpeed Insights) before any infrastructure conclusion.
+- Rollback target if needed: revert `bb04059` → web returns to `c366500`.
