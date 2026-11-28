@@ -87,3 +87,8 @@ The inquiry form collects name, e-mail, phone and free text, and there is no GDP
 - Self-hosted photos: wait for rights/privacy review of the 7 Drive folders (46 images, 2 videos, per GPT inventory). The live site keeps legacy hotlinks until then.
 - Mailbox switch: wait for delivery test.
 - Analytics: wait for GPT recommendation + owner approval (consent implications).
+
+## Photo rights — owner statement (2026-11-28)
+The owner stated in the Claude session: all realization photos may be used; usage rights were granted by the workshop owner and photographer Kuba Boguta (to be added to the project later), and the owner takes full responsibility for this consent.
+Consequence: the **rights** gate for the 7 Drive folders is closed by owner statement. The **privacy** check stays: before publishing, each photo is screened by Claude for faces, house numbers, documents, customer-identifying interiors and EXIF/GPS metadata. Public derivatives are stripped of metadata; originals do not go into the public repository.
+Access: the connected Drive account of this Claude session cannot see folder `1kDFHCBQ…` ("Requested entity was not found"). The folders must be shared with this account (read-only), or the photos uploaded another way.
