@@ -1,4 +1,5 @@
 // Single source of public site facts. Change contact data here only.
+import { legalEntity } from './legal-entity';
 export const SITE_URL = 'https://avitus-materia.com';
 export const SITE_HOST = 'avitus-materia.com';
 export const LEGACY_WWW_HOST = 'www.avitus-materia.com';
@@ -38,6 +39,8 @@ export function localBusinessJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: BRAND_NAME,
+    legalName: legalEntity.name,
+    taxID: legalEntity.nip,
     url: SITE_URL,
     telephone: contact.phoneE164,
     description:

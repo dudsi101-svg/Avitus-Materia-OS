@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { companyDisclosure } from '../lib/legal-entity';
 import { addressLine, contact } from '../lib/site';
 import { BrandMark } from './brand-mark';
 
@@ -30,6 +31,9 @@ export function SiteFooter() {
           <span>{addressLine}</span>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </div>
+      </div>
+      <div className="v04Shell v04FooterLegal">
+        <p>{companyDisclosure()}</p>
       </div>
     </footer>
   );
