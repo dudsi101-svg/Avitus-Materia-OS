@@ -17,7 +17,7 @@ export function ConfiguratorLite() {
   }, [family, material, width, depth, base]);
 
   return (
-    <div className="v04ConfigGrid">
+    <div className="v04ConfigGrid" data-configurator="lite">
       <div className="v04ConfigPanel">
         <p className="v04Tag">Kreator v1</p>
         <h2 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: '2.7rem', margin: '0 0 28px' }}>Ustalmy punkt startowy.</h2>

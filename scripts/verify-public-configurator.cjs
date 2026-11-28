@@ -3,10 +3,12 @@ async function verifyPage(url, fetcher, emit) {
   try {
     const response = await fetcher(url, { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(15000) });
     const html = await response.text();
+    // Explicit render markers: copy text is shared by both components and cannot tell them apart.
+    const catalog = html.includes('data-configurator="catalog"');
     const form = /<form\b[^>]*class="[^"]*\bamRequestForm\b/.test(html);
-    const demo = html.includes('Ustalmy punkt startowy');
-    const ok = response.status === 200 && form && !demo;
-    emit({ event: 'catalog.public_page', origin: new URL(url).hostname, status: response.status, form, demo, ok });
+    const demo = html.includes('data-configurator="lite"');
+    const ok = response.status === 200 && catalog && form && !demo;
+    emit({ event: 'catalog.public_page', origin: new URL(url).hostname, status: response.status, catalog, form, demo, ok });
     return ok;
   } catch { emit({ event: 'catalog.public_failure', origin: new URL(url).hostname }); return false; }
 }
