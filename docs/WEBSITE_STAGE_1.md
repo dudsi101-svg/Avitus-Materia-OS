@@ -12,6 +12,8 @@ The owner granted a working mandate on 2026-11-14: Claude plans the stages, reco
 
 Hosting: `avitus-materia.com` and `www.avitus-materia.com` are served by the Fly.io web app (`server: Fly`, Next.js prerender), i.e. the code in `apps/web`. `api.avitus-materia.com/ready` returns 200. No separate hosting was found behind the domain.
 
+**2026-11-28 owner note:** "the site is on home.pl". Re-probe the same day still shows `server: Fly` for apex and `www` over HTTPS and HTTP. Working hypothesis: home.pl is the domain registrar/DNS (and probably mail, plus the legacy `stolarnia-drakkar.pl` WordPress), while the website itself is served by Fly. To confirm in the home.pl panel: DNS records of `avitus-materia.com` (A/AAAA or CNAME to Fly) and whether a separate WordPress/site exists there for Avitus. Moving the website to home.pl would change DD-022 and needs a proposed decision.
+
 | # | Finding | Severity | Evidence |
 |---|---|---|---|
 | A1 | All realization and hero images are hotlinked from the legacy WordPress site `stolarnia-drakkar.pl/wp-content/uploads/...`. If that site is switched off, the new site loses every photo; it also leaks the legacy brand in network requests. | Critical | `apps/web/src/lib/realizations.ts`, `apps/web/src/app/page.tsx:29` |
